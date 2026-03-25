@@ -17,7 +17,7 @@ To use this template to generate a new project, ensure you have Python and Cooki
 
 Generate the project by running:
 ```bash
-cookiecutter https://github.com/USERNAME/cookiecutter-odoo.git
+cookiecutter https://github.com/mirodil1/cookiecutter-odoo.git
 ```
 *Cookiecutter will prompt you for your project details (name, version, etc.) and generate the complete structure properly in your current folder.*
 
@@ -29,7 +29,7 @@ To push your freshly generated project into production or CI/CD:
 cd your_generated_project
 git add .
 git commit -m "Initial commit for generated project"
-git remote add origin https://github.com/USERNAME/my-new-odoo-project.git
+git remote add origin https://github.com/username/my-new-odoo-project.git
 git push -u origin main
 ```
 
@@ -48,7 +48,7 @@ git push -u origin main
 
 Создайте проект с помощью команды:
 ```bash
-cookiecutter https://github.com/USERNAME/cookiecutter-odoo.git
+cookiecutter https://github.com/mirodil1/cookiecutter-odoo.git
 ```
 *Cookiecutter задаст вам вопросы о проекте (имя, версия и т.д.) и сгенерирует готовую структуру в вашей текущей папке.*
 
@@ -60,7 +60,7 @@ cookiecutter https://github.com/USERNAME/cookiecutter-odoo.git
 cd your_generated_project
 git add .
 git commit -m "Initial commit for generated project"
-git remote add origin https://github.com/USERNAME/my-new-odoo-project.git
+git remote add origin https://github.com/username/my-new-odoo-project.git
 git push -u origin main
 ```
 *(Конфигурации для production, например `prod.conf`, надежно скрыты через `.gitignore`)*
@@ -78,7 +78,7 @@ Ushbu shablondan foydalanib yangi loyiha yaratishlari uchun barcha qatnashchilar
 
 Loyiha yaratish:
 ```bash
-cookiecutter https://github.com/USERNAME/cookiecutter-odoo.git
+cookiecutter https://github.com/mirodil1/cookiecutter-odoo.git
 ```
 *Terminal ichida sizdan loyiha haqida savollar so'raladi va to'liq loyiha tayyor holatda papkangizda barcha xavfsizlik sozlamalari bilan yaratiladi.*
 
@@ -90,7 +90,7 @@ Loyihani serveringiz yoki Github/Gitlab yordamida yuborish uchun:
 cd yaratilgan_loyiha_nomi
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/USERNAME/yangi-loyiham-odoo.git
+git remote add origin https://github.com/username/yangi-loyiham-odoo.git
 git push -u origin main
 ```
 *(Diqqat: maxfiy konfiguratsiya fayllari `prod.conf` kabi narsalar shablon `.gitignore` ida qo'shilgan, ular xavfsiz holda uzoq repolarga yuborilmay qoladi.)*
