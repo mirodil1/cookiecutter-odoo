@@ -1,0 +1,44 @@
+version: '3.8'
+
+volumes:
+  odoo_data_local:
+  postgres_data_local:
+
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER={{ cookiecutter.project_slug }}
+      - POSTGRES_PASSWORD={{ cookiecutter.project_slug }}
+    volumes:
+      - postgres_data_local:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: .
+      dockerfile: ./compose/local/odoo/Dockerfile
+    user: root
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - DB_USER={{ cookiecutter.project_slug }}
+      - DB_PASSWORD={{ cookiecutter.project_slug }}
+    volumes:
+      - ./odoo:/opt/odoo
+      - ./enterprise:/opt/enterprise
+      - ./third-party:/opt/third-party
+      - ./src:/opt/src
+      - ./conf/local.conf:/etc/odoo/odoo.conf
+      - odoo_data_local:/var/lib/odoo
+    ports:
+      - "8069:8069"
+      - "8071:8071"
+      - "8072:8072"
+    # Command to run Odoo
+    command: python3 /opt/odoo/odoo-bin -c /etc/odoo/odoo.conf

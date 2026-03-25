@@ -1,0 +1,13 @@
+*.pyc
+__pycache__
+.env
+.DS_Store
+/venv/
+/odoo.conf
+# Ignore data volumes if local
+postgres_data/
+odoo_data/
+# Enterprise is cloned separately, usually ignore unless submodule
+/enterprise/
+# Ignore conf files
+conf/prod.conf

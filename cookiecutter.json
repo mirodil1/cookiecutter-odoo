@@ -1,0 +1,25 @@
+{
+    "project_name": "My Odoo Project",
+    "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
+    "odoo_version": [
+        "18.0",
+        "19.0"
+    ],
+    "author_name": "Your Name",
+    "use_docker": [
+        "y",
+        "n"
+    ],
+    "use_enterprise": [
+        "y",
+        "n"
+    ],
+    "enterprise_repo_url": "git@gitlab.com:your-company/enterprise.git",
+    "version_control_system": [
+        "gitlab",
+        "github",
+        "none"
+    ],
+    "production_host": "example.com",
+    "production_user": "odoo"
+}

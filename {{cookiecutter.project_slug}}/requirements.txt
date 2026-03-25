@@ -1,0 +1,3 @@
+-r odoo/requirements.txt
+
+# Your requirements  

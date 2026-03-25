@@ -1,0 +1,24 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [ "{{ cookiecutter.odoo_version }}" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@master
+        with:
+          host: {% raw %}${{ secrets.PRODUCTION_HOST }}{% endraw %}
+          username: {% raw %}${{ secrets.PRODUCTION_USER }}{% endraw %}
+          key: {% raw %}${{ secrets.SSH_PRIVATE_KEY }}{% endraw %}
+          script: |
+            cd {{ cookiecutter.project_slug }}
+            git pull origin {{ cookiecutter.odoo_version }}
+            {% if cookiecutter.use_docker == 'y' %}
+            docker-compose -f docker-compose.production.yml up -d --build
+            {% else %}
+            sudo systemctl restart odoo
+            {% endif %}
